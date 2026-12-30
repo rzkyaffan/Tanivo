@@ -79,6 +79,9 @@ $$('.track').forEach(track => {
   const speed = gallery ? 25000 : mobile.matches ? 20000 : 40000;
   let pos = 0, push = 0, holdUntil = 0, dragX = null, last = performance.now();
   const release = () => dragX = null;
+  let hover = false;
+  track.parentElement.addEventListener('pointerenter', e => hover = e.pointerType === 'mouse');
+  track.parentElement.addEventListener('pointerleave', () => hover = false);
 
   if (gallery) {
     gallery.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => {
@@ -107,7 +110,7 @@ $$('.track').forEach(track => {
     const width = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     const step = push * 0.12;
     push -= step;
-    pos += step + (now < holdUntil || dragX !== null || Math.abs(push) > 1 ? 0 : dt * innerWidth / speed);
+    pos += step + (hover || now < holdUntil || dragX !== null || Math.abs(push) > 1 ? 0 : dt * innerWidth / speed);
     pos = ((pos % width) + width) % width;
     track.style.transform = `translateX(${-pos}px)`;
     requestAnimationFrame(run);
