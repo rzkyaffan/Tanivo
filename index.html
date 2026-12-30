@@ -6,7 +6,13 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg?v=19">
 <title>Tanivo - Bring Fresh Growth to Agriculture</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="preload" as="image" href="https://unsplash.com/photos/V8_5LeatPdE/download?force=true&w=1600" fetchpriority="high">
+<script>
+document.documentElement.classList.add('js');
+document.addEventListener('load', e => e.target.tagName === 'IMG' && e.target.classList.add('ok'), true);
+document.addEventListener('error', e => e.target.tagName === 'IMG' && !e.target.onerror && e.target.classList.add('ok'), true);
+</script>
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <nav>
@@ -152,6 +158,6 @@
   <ul><li data-id="KARIER">CAREER</li><li data-id="Lowongan">Jobs</li><li data-id="Rekrutmen">Hiring</li><li data-id="Berita">News</li><li data-id="Tips &amp; Trik">Tips &amp; Tricks</li></ul>
   <ul><li data-id="BANTUAN">HELP</li><li>FAQ</li><li data-id="Pusat Bantuan">Help Center</li><li data-id="Dukungan">Support</li></ul>
 </footer>
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>

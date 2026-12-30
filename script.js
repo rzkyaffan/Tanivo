@@ -1,9 +1,9 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 // skeleton loading
-$$('main img').forEach(img => { if (!img.complete) img.classList.add('sk'); });
-document.addEventListener('load', e => e.target.classList?.remove('sk'), true);
-document.addEventListener('error', e => { if (!e.target.onerror) e.target.classList?.remove('sk'); }, true);
+const breakImg = new Image();
+breakImg.onload = breakImg.onerror = () => $('.break').classList.add('ok');
+breakImg.src = 'https://images.pexels.com/photos/36544081/pexels-photo-36544081/free-photo-of-hydroponic-lettuce-cultivation-in-da-l-t.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
 // hamburger menu
 const burger = $('.burger'), menu = $('.menu'), langBtn = $('.lang'), right = $('.right');

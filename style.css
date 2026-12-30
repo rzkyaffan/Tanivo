@@ -215,7 +215,8 @@ h1{font-size:4.2rem;margin:.8rem 0 1rem}
 .hero-photo img{position:absolute;inset:0;height:100%;object-position:50% 80%}
 .s-a{top:9rem}.s-b{top:10rem}.s-c{top:21rem}.s-d{top:24rem}
 /* break section */
-.break{min-height:30rem;display:grid;place-items:center;text-align:center;color:#fff;padding:4rem 2rem;background:linear-gradient(#1f222499,#1f222499),url("https://images.pexels.com/photos/36544081/pexels-photo-36544081/free-photo-of-hydroponic-lettuce-cultivation-in-da-l-t.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover #1f2224}
+.break{min-height:30rem;display:grid;place-items:center;text-align:center;color:#fff;padding:4rem 2rem}
+.break.ok{background:linear-gradient(#1f222499,#1f222499),url("https://images.pexels.com/photos/36544081/pexels-photo-36544081/free-photo-of-hydroponic-lettuce-cultivation-in-da-l-t.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover #1f2224}
 .break h2{font-size:4rem;font-weight:400}
 .faq{border-top:0}
 @media(max-width:700px){
@@ -336,6 +337,8 @@ h1{font-size:4.2rem;margin:.8rem 0 1rem}
 @media(prefers-reduced-motion:reduce){.reel{transition:none}}
 
 /* skeleton loading */
-img.sk{color:transparent;background:#e2e5e2 linear-gradient(100deg,transparent 30%,#f3f4f3 50%,transparent 70%) 0 0/200% 100%;animation:skeleton 1.4s linear infinite}
+html.js main img:not(.ok),.break:not(.ok){background:#e2e5e2 linear-gradient(100deg,transparent 30%,#f3f4f3 50%,transparent 70%) 0 0/200% 100%;animation:skeleton 1.4s linear infinite}
+html.js main img:not(.ok){color:transparent;object-position:-200vw 0!important}
 @keyframes skeleton{from{background-position:100% 0}to{background-position:-100% 0}}
-@media(prefers-reduced-motion:reduce){img.sk{animation:none}}
+@media(prefers-reduced-motion:reduce){html.js main img:not(.ok),.break:not(.ok){animation:none}}
+.break:not(.ok){background-color:#2a2e30;background-image:linear-gradient(100deg,transparent 30%,#3a3f42 50%,transparent 70%)}
