@@ -342,3 +342,13 @@ html.js main img:not(.ok){color:transparent;object-position:-200vw 0!important}
 @keyframes skeleton{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){html.js main img:not(.ok),.break:not(.ok){animation:none}}
 .break:not(.ok){background-color:#2a2e30;background-image:linear-gradient(100deg,transparent 30%,#3a3f42 50%,transparent 70%)}
+html.loading body *{color:transparent!important;border-color:transparent!important;box-shadow:none!important;transition:none!important;animation:none!important;text-shadow:none!important;caret-color:transparent;text-decoration:underline #dde0dd!important;text-decoration-thickness:.7em!important;text-underline-offset:-.55em!important;text-decoration-skip-ink:none!important}
+html.loading body *::before,html.loading body *::after{visibility:hidden}
+html.loading input::placeholder{color:transparent}
+html.loading .rv{opacity:1!important;translate:none!important}
+html.loading body :is(nav,section,footer,.menu,.menu a,.drop-btn,.lang>*,.outline,.tabs button,.review,details,input,.cta,.site){background:transparent!important}
+html.loading body :is(.menu,.btn,.outline,.lang,.slide,.pager button,.start a,.cta button,.cta input,.burger span,.review,.faq details,.review footer b){background:#e4e6e4!important;animation:pulse 1.2s ease-in-out infinite alternate!important}
+html.loading body img{background:#e2e5e2!important;object-position:-200vw 0!important;filter:none!important;animation:pulse 1.2s ease-in-out infinite alternate!important}
+html.loading body .break{background:#e4e6e4!important;animation:pulse 1.2s ease-in-out infinite alternate!important}
+@keyframes pulse{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){html.loading body *{animation:none!important}}

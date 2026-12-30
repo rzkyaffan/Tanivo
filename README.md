@@ -9,7 +9,7 @@ Landing page untuk Tanivo, platform pertanian dengan tips budidaya, ulasan pengg
 - Galeri yang berjalan sendiri dan bisa kamu geser dengan mouse, jari, touchpad, atau tombol panah
 - Menu "Pelanggan" berisi tautan ke Ulasan dan FAQ
 - Menu hamburger untuk layar ponsel
-- Animasi skeleton selama gambar dimuat
+- Skeleton di seluruh halaman selama foto dimuat (paling lama 15 detik)
 - Form langganan (demo, belum mengirim data ke server)
 
 ## Cara menjalankan

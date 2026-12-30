@@ -5,6 +5,20 @@ const breakImg = new Image();
 breakImg.onload = breakImg.onerror = () => $('.break').classList.add('ok');
 breakImg.src = 'https://images.pexels.com/photos/36544081/pexels-photo-36544081/free-photo-of-hydroponic-lettuce-cultivation-in-da-l-t.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
+const root = document.documentElement;
+const critical = [...document.images].filter(img => !img.closest('.reel') || !img.previousElementSibling);
+critical.forEach(img => img.loading = 'eager');
+const ready = new Promise(done => {
+  const started = Date.now();
+  const check = setInterval(() => {
+    const loaded = critical.every(img => img.complete) && $('.break').classList.contains('ok');
+    if (!loaded && Date.now() - started < 15000) return;
+    clearInterval(check);
+    root.classList.remove('loading');
+    done();
+  }, 100);
+});
+
 // hamburger menu
 const burger = $('.burger'), menu = $('.menu'), langBtn = $('.lang'), right = $('.right');
 function setMenu(open) {
@@ -62,38 +76,38 @@ $$('.track').forEach(track => {
   const originals = [...track.children];
   originals.forEach(f => track.append(f.cloneNode(true)));
   const gallery = track.closest('.gallery');
-  const speed = gallery ? 25000 : 40000;
+  const speed = gallery ? 25000 : mobile.matches ? 20000 : 40000;
   let pos = 0, push = 0, holdUntil = 0, dragX = null, last = performance.now();
-  const hold = () => holdUntil = performance.now() + 4000;
+  const release = () => dragX = null;
 
   if (gallery) {
     gallery.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => {
-      hold();
       push += b.dataset.dir * (originals[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap));
     });
-    track.addEventListener('pointerdown', e => { dragX = e.clientX; push = 0; hold(); });
+    track.addEventListener('pointerdown', e => { dragX = e.clientX; push = 0; });
     addEventListener('pointermove', e => {
       if (dragX === null) return;
+      if (!e.buttons) return release();
       pos += dragX - e.clientX;
       dragX = e.clientX;
-      hold();
     });
-    ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => dragX = null));
+    ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, release));
+    addEventListener('blur', release);
     track.addEventListener('dragstart', e => e.preventDefault());
     track.addEventListener('wheel', e => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
       pos += e.deltaX;
-      hold();
+      holdUntil = performance.now() + 150;
     }, { passive: false });
   }
 
   function run(now) {
-    const dt = Math.min(now - last, 50); last = now;
+    const dt = root.classList.contains('loading') ? 0 : Math.min(now - last, 50); last = now;
     const width = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     const step = push * 0.12;
     push -= step;
-    pos += step + (now < holdUntil || dragX !== null ? 0 : dt * innerWidth / speed);
+    pos += step + (now < holdUntil || dragX !== null || Math.abs(push) > 1 ? 0 : dt * innerWidth / speed);
     pos = ((pos % width) + width) % width;
     track.style.transform = `translateX(${-pos}px)`;
     requestAnimationFrame(run);
@@ -124,7 +138,7 @@ const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting
   };
   frames.set(target, requestAnimationFrame(tick));
 }));
-$$('[data-to]').forEach(el => io.observe(el));
+ready.then(() => $$('[data-to]').forEach(el => io.observe(el)));
 
 // subscribe form
 $('.cta form').onsubmit = e => {
@@ -164,7 +178,7 @@ const reveal = new IntersectionObserver(es => es.forEach(e => {
 $$('.stats div, .about > div, .gallery, .banner, .solutions header, .cards article, .change img, .change h2, .cta h2, .cta form, .site > *, .reviews header, .row, .break h2, .faq > div > *').forEach((el, i) => {
   el.classList.add('rv');
   el.style.transitionDelay = (i % 3) * 0.1 + 's';
-  reveal.observe(el);
+  ready.then(() => reveal.observe(el));
 });
 
 // dropdown menu
@@ -183,7 +197,7 @@ reel.append(reel.firstElementChild.cloneNode());
 let slide = 0;
 reel.children[1].loading = 'eager';
 function goTo(i) { reel.style.transform = `translateX(${-100 * i}%)`; }
-setInterval(() => {
+ready.then(() => setInterval(() => {
   if (document.hidden) return;
   if (slide === total) {
     reel.style.transition = 'none';
@@ -194,4 +208,4 @@ setInterval(() => {
   goTo(++slide);
   const next = reel.children[slide + 1];
   if (next) next.loading = 'eager';
-}, 4000);
+}, 4000));
