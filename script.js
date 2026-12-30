@@ -76,7 +76,6 @@ $$('.track').forEach(track => {
   const originals = [...track.children];
   originals.forEach(f => track.append(f.cloneNode(true)));
   const gallery = track.closest('.gallery');
-  const speed = gallery ? 25000 : mobile.matches ? 20000 : 40000;
   let pos = 0, push = 0, holdUntil = 0, dragX = null, last = performance.now();
   const release = () => dragX = null;
   let mouse = null;
@@ -108,6 +107,7 @@ $$('.track').forEach(track => {
   }
 
   function run(now) {
+    const speed = gallery ? 25000 : mobile.matches ? 7000 : 40000;
     const dt = root.classList.contains('loading') ? 0 : Math.min(now - last, 50); last = now;
     const width = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     const step = push * 0.12;
